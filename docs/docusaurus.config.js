@@ -30,7 +30,7 @@ const config = {
   organizationName: 'scottoffen', // Usually your GitHub org/user name.
   projectName: 'fluenthttpclient', // Usually your repo name.
 
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -80,8 +80,6 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
       colorMode: {
         respectPrefersColorScheme: true,
       },
@@ -96,7 +94,7 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'docsSidebar',
             position: 'left',
-            label: 'Docs',
+            label: 'Documentation',
           },
           {
             type: 'docsVersionDropdown',
@@ -158,9 +156,8 @@ const config = {
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
+        additionalLanguages: ['csharp'],
       },
-      titleDelimiter: '|',
-      titleTemplate: 'FluentHttpClient | %s'
     }),
 
   clientModules: [
