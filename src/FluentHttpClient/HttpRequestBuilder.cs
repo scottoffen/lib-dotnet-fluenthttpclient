@@ -26,7 +26,7 @@ public class HttpRequestBuilder
     protected internal static readonly string MessageEmptyRoute = "Missing or invalid route provided to constructor.";
 
     /// <summary>
-    /// The error message used when neither <see cref="HttpClient.BaseAddress"/> nor <see cref="Route"/> is specified,
+    /// The error message used when neither <see cref="HttpClient.BaseAddress"/> nor <see cref="Route"/> is specified.
     /// </summary>
     protected internal static readonly string MessageMissingRoute = "Client has no base address and no route information was provided.";
 
@@ -41,7 +41,7 @@ public class HttpRequestBuilder
     protected readonly HttpClient _client;
 
     /// <summary>
-    /// The route URI for the request, if specified. This is combined with <see cref="HttpClient.BaseAddress"/>
+    /// The route URI for the request, if specified. This is combined with <see cref="HttpClient.BaseAddress"/>.
     /// </summary>
     protected Uri? _route;
 
@@ -98,8 +98,7 @@ public class HttpRequestBuilder
 
     /// <summary>
     /// Sets the route for the request, replacing any route supplied at construction
-    /// or by an earlier call. Intended for use by derived types, so that a factory
-    /// can construct a client without knowing the route in advance.
+    /// or by an earlier call.
     /// </summary>
     /// <param name="route">The route string for the request.</param>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="route"/> is null.</exception>
@@ -110,8 +109,7 @@ public class HttpRequestBuilder
 
     /// <summary>
     /// Sets the route for the request, replacing any route supplied at construction
-    /// or by an earlier call. Intended for use by derived types, so that a factory
-    /// can construct a client without knowing the route in advance.
+    /// or by an earlier call.
     /// </summary>
     /// <param name="route">The route URI for the request.</param>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="route"/> is null.</exception>
@@ -120,6 +118,7 @@ public class HttpRequestBuilder
     /// </exception>
     protected void SetRoute(Uri route)
     {
+        // Derived types call this so that a factory can construct a builder without knowing the route in advance.
         ValidateRoute(route);
         _route = route;
     }
@@ -148,7 +147,7 @@ public class HttpRequestBuilder
     /// Deferred configurators allow conditional or context-dependent configuration
     /// to be applied when the <see cref="HttpRequestMessage"/> is actually built,
     /// rather than when the fluent calls are made.
-    /// This is useful for scenarios where the condition depends on late-bound
+    /// Use them when the condition depends on late-bound
     /// state (such as ambient context values, feature flags, or other runtime
     /// information available only when the request is being created).
     /// </remarks>
@@ -164,8 +163,8 @@ public class HttpRequestBuilder
     /// HTTP headers with multiple values (e.g., <c>Accept</c>, <c>Cache-Control</c>).
     /// </para>
     /// <para>
-    /// The dictionary uses <see cref="StringComparer.OrdinalIgnoreCase"/> to ensure header name comparisons
-    /// are case-insensitive per HTTP specifications (RFC 7230).
+    /// Header names are compared case-insensitively per RFC 7230, using
+    /// <see cref="StringComparer.OrdinalIgnoreCase"/>.
     /// </para>
     /// <para>
     /// Values are applied to the <see cref="HttpRequestMessage"/> during request construction in
@@ -186,7 +185,7 @@ public class HttpRequestBuilder
     /// </para>
     /// <para>
     /// For simple string-based headers, use <c>WithHeader</c> extension methods instead, which populate
-    /// the <see cref="InternalHeaders"/> dictionary for better performance.
+    /// the <see cref="InternalHeaders"/> dictionary, which stores string values without a configuration action.
     /// </para>
     /// <para>
     /// Each action in this collection is executed during request construction in <see cref="ApplyConfiguration"/>,
@@ -241,9 +240,8 @@ public class HttpRequestBuilder
     /// This timeout is enforced only for the current request and is implemented via
     /// cancellation; it does not modify <see cref="HttpClient.Timeout"/> or apply to
     /// other requests made with the same <see cref="HttpClient"/> instance.
-    /// When set, the request is canceled if it does not complete within the specified
-    /// time interval. This timeout composes with any caller-provided
-    /// <see cref="CancellationToken"/>; whichever triggers first will cancel the request.
+    /// When set, the request is canceled when either the specified time interval
+    /// elapses or a caller-provided <see cref="CancellationToken"/> is canceled.
     /// </remarks>
     public TimeSpan? Timeout { get; protected internal set; }
 
@@ -269,7 +267,7 @@ public class HttpRequestBuilder
     /// Uses <see cref="HttpCompletionOption.ResponseContentRead"/> and a default cancellation token.
     /// </remarks>
     /// <param name="method">The HTTP method as a string (e.g., "GET", "POST").</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>
@@ -287,7 +285,7 @@ public class HttpRequestBuilder
     /// Uses <see cref="HttpCompletionOption.ResponseContentRead"/> and a default cancellation token.
     /// </remarks>
     /// <param name="method">The HTTP method to use for the request.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>
@@ -306,7 +304,7 @@ public class HttpRequestBuilder
     /// </remarks>
     /// <param name="method">The HTTP method as a string (e.g., "GET", "POST").</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>
@@ -325,7 +323,7 @@ public class HttpRequestBuilder
     /// </remarks>
     /// <param name="method">The HTTP method to use for the request.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>
@@ -344,7 +342,7 @@ public class HttpRequestBuilder
     /// </remarks>
     /// <param name="method">The HTTP method as a string (e.g., "GET", "POST").</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>
@@ -363,7 +361,7 @@ public class HttpRequestBuilder
     /// </remarks>
     /// <param name="method">The HTTP method to use for the request.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>
@@ -380,7 +378,7 @@ public class HttpRequestBuilder
     /// <param name="method">The HTTP method as a string (e.g., "GET", "POST").</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>
@@ -403,7 +401,7 @@ public class HttpRequestBuilder
     /// <param name="method">The HTTP method to use for the request.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>The HTTP response message.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="method"/> is null.
     /// </exception>

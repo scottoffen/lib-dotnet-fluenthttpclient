@@ -4,7 +4,7 @@ using System.Text;
 namespace FluentHttpClient;
 
 /// <summary>
-/// Represents a collection of HTTP query string parameters that supports multiple values per key.
+/// A collection of HTTP query string parameters that supports multiple values per key.
 /// </summary>
 /// <remarks>
 /// All query string values for <see cref="HttpRequestBuilder"/> are composed from this collection.
@@ -238,7 +238,7 @@ public sealed class HttpQueryParameterCollection :
 
             if (values.Count == 0)
             {
-                // No values → render as flag: ?key
+                // No values: render as a flag (?key)
                 AppendPrefix();
                 builder.Append(encodedName);
                 continue;

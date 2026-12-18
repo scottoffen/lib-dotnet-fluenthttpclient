@@ -63,9 +63,9 @@ public static class HttpClientExtensions
     /// When the route is relative, <see cref="HttpClient.BaseAddress"/> must end with a trailing slash
     /// for the route to be appended to it correctly. This is standard <see cref="Uri"/> combination
     /// behavior (RFC 3986 relative reference resolution), not something this library controls. For
-    /// example, a base address of <c>https://example.com/api/posts</c> combined with the route <c>1</c>
-    /// resolves to <c>https://example.com/api/1</c>, dropping the <c>posts</c> segment, because the base
-    /// address has no trailing slash. Use <c>https://example.com/api/posts/</c> instead to get
+    /// example, because the base address <c>https://example.com/api/posts</c> has no trailing slash,
+    /// combining it with the route <c>1</c> resolves to <c>https://example.com/api/1</c>, which drops
+    /// the <c>posts</c> segment. Use <c>https://example.com/api/posts/</c> instead to get
     /// <c>https://example.com/api/posts/1</c>. Adding a leading slash to the route does not fix this
     /// either. A route of <c>/1</c> is treated as an absolute path and replaces the entire base address
     /// path, giving you <c>https://example.com/1</c> instead, dropping <c>api</c> and <c>posts</c> both.
@@ -87,9 +87,9 @@ public static class HttpClientExtensions
     /// When the route is relative, <see cref="HttpClient.BaseAddress"/> must end with a trailing slash
     /// for the route to be appended to it correctly. This is standard <see cref="Uri"/> combination
     /// behavior (RFC 3986 relative reference resolution), not something this library controls. For
-    /// example, a base address of <c>https://example.com/api/posts</c> combined with the route <c>1</c>
-    /// resolves to <c>https://example.com/api/1</c>, dropping the <c>posts</c> segment, because the base
-    /// address has no trailing slash. Use <c>https://example.com/api/posts/</c> instead to get
+    /// example, because the base address <c>https://example.com/api/posts</c> has no trailing slash,
+    /// combining it with the route <c>1</c> resolves to <c>https://example.com/api/1</c>, which drops
+    /// the <c>posts</c> segment. Use <c>https://example.com/api/posts/</c> instead to get
     /// <c>https://example.com/api/posts/1</c>. Adding a leading slash to the route does not fix this
     /// either. A route of <c>/1</c> is treated as an absolute path and replaces the entire base address
     /// path, giving you <c>https://example.com/1</c> instead, dropping <c>api</c> and <c>posts</c> both.
@@ -117,9 +117,9 @@ public static class HttpClientExtensions
     /// When the route is relative, <see cref="HttpClient.BaseAddress"/> must end with a trailing slash
     /// for the route to be appended to it correctly. This is standard <see cref="Uri"/> combination
     /// behavior (RFC 3986 relative reference resolution), not something this library controls. For
-    /// example, a base address of <c>https://example.com/api/posts</c> combined with the route <c>1</c>
-    /// resolves to <c>https://example.com/api/1</c>, dropping the <c>posts</c> segment, because the base
-    /// address has no trailing slash. Use <c>https://example.com/api/posts/</c> instead to get
+    /// example, because the base address <c>https://example.com/api/posts</c> has no trailing slash,
+    /// combining it with the route <c>1</c> resolves to <c>https://example.com/api/1</c>, which drops
+    /// the <c>posts</c> segment. Use <c>https://example.com/api/posts/</c> instead to get
     /// <c>https://example.com/api/posts/1</c>. Adding a leading slash to the route does not fix this
     /// either. A route of <c>/1</c> is treated as an absolute path and replaces the entire base address
     /// path, giving you <c>https://example.com/1</c> instead, dropping <c>api</c> and <c>posts</c> both.
@@ -140,9 +140,9 @@ public static class HttpClientExtensions
     /// When the route is relative, <see cref="HttpClient.BaseAddress"/> must end with a trailing slash
     /// for the route to be appended to it correctly. This is standard <see cref="Uri"/> combination
     /// behavior (RFC 3986 relative reference resolution), not something this library controls. For
-    /// example, a base address of <c>https://example.com/api/posts</c> combined with the route <c>1</c>
-    /// resolves to <c>https://example.com/api/1</c>, dropping the <c>posts</c> segment, because the base
-    /// address has no trailing slash. Use <c>https://example.com/api/posts/</c> instead to get
+    /// example, because the base address <c>https://example.com/api/posts</c> has no trailing slash,
+    /// combining it with the route <c>1</c> resolves to <c>https://example.com/api/1</c>, which drops
+    /// the <c>posts</c> segment. Use <c>https://example.com/api/posts/</c> instead to get
     /// <c>https://example.com/api/posts/1</c>. Adding a leading slash to the route does not fix this
     /// either. A route of <c>/1</c> is treated as an absolute path and replaces the entire base address
     /// path, giving you <c>https://example.com/1</c> instead, dropping <c>api</c> and <c>posts</c> both.

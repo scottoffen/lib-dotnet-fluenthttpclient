@@ -6,7 +6,7 @@ using System.Net.Http.Headers;
 namespace FluentHttpClient;
 
 /// <summary>
-/// Fluent extension methods for adding headers to an <see cref="HttpRequestBuilder"/> instances.
+/// Fluent extension methods for adding headers to an <see cref="HttpRequestBuilder"/> instance.
 /// </summary>
 public static class FluentHeaderExtensions
 {
@@ -36,7 +36,7 @@ public static class FluentHeaderExtensions
     /// </para>
     /// <para>
     /// For simple string-based headers, use <see cref="WithHeader{TBuilder}(TBuilder, string, string)"/>
-    /// instead, which provides better performance through direct dictionary storage.
+    /// instead, which stores the string values in a dictionary without a configuration action.
     /// </para>
     /// <para>
     /// Multiple calls to this method will accumulate. Each configuration action is executed when the
@@ -94,7 +94,6 @@ public static class FluentHeaderExtensions
     /// <remarks>
     /// <para>
     /// If the same header name is added multiple times, all values are accumulated and sent with the request.
-    /// This is useful for headers that accept multiple values, such as <c>Accept</c> or <c>Cache-Control</c>.
     /// </para>
     /// <para>
     /// Header names are case-insensitive per HTTP specifications.
@@ -144,8 +143,7 @@ public static class FluentHeaderExtensions
     /// <remarks>
     /// <para>
     /// Each value in the collection is added to the header. If the header already exists,
-    /// the new values are appended to any existing values. This is useful for headers that
-    /// accept multiple values, such as <c>Accept</c> or <c>Cache-Control</c>.
+    /// the new values are appended to any existing values.
     /// </para>
     /// <para>
     /// This is equivalent to calling <see cref="WithHeader{TBuilder}(TBuilder, string, string)"/>
@@ -185,7 +183,6 @@ public static class FluentHeaderExtensions
     /// <para>
     /// Each header in the collection is validated and added individually. If the same header name
     /// is provided multiple times, all values are accumulated and sent with the request.
-    /// This is useful for headers that accept multiple values, such as <c>Accept</c> or <c>Cache-Control</c>.
     /// </para>
     /// <para>
     /// Header names are case-insensitive per HTTP specifications.
@@ -222,8 +219,7 @@ public static class FluentHeaderExtensions
     /// <para>
     /// Each header in the collection can have multiple values. All values for a given header
     /// are added to the request. If the same header name is provided multiple times in the collection,
-    /// all values are accumulated and sent with the request. This is useful for headers that
-    /// accept multiple values, such as <c>Accept</c> or <c>Cache-Control</c>.
+    /// all values are accumulated and sent with the request.
     /// </para>
     /// <para>
     /// Header names are case-insensitive per HTTP specifications.

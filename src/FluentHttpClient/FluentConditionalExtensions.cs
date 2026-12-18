@@ -1,14 +1,12 @@
 namespace FluentHttpClient;
 
 /// <summary>
-/// Provides conditional configuration delegates for TBuilder instances.
+/// Fluent extension methods that apply configuration to a TBuilder instance only when a condition is true.
 /// </summary>
 /// <remarks>
-/// These extension methods allow callers to apply additional configuration to a request
-/// only when a specified condition or predicate evaluates to true. The <c>bool</c>-based
-/// overloads apply configuration immediately when the fluent call is made, while the
-/// predicate-based overloads defer evaluation until the <see cref="HttpRequestMessage"/>
-/// is actually built.
+/// The <c>bool</c>-based overloads apply configuration immediately when the fluent call
+/// is made. The predicate-based overloads defer evaluation until the
+/// <see cref="HttpRequestMessage"/> is built.
 /// </remarks>
 public static class FluentConditionalExtensions
 {
@@ -48,8 +46,8 @@ public static class FluentConditionalExtensions
     /// The predicate is evaluated when the <see cref="HttpRequestMessage"/> is built,
     /// not when this method is called. The configuration action is added to the
     /// <see cref="HttpRequestBuilder.DeferredConfigurators"/> collection and will run
-    /// for each built request where the predicate evaluates to true. This is useful
-    /// for conditions that depend on late-bound state such as ambient context values,
+    /// for each built request where the predicate evaluates to true. Use this
+    /// overload for conditions that depend on late-bound state such as ambient context values,
     /// feature flags, or other runtime information only available at request creation time.
     /// </remarks>
     /// <param name="builder">The TBuilder instance.</param>

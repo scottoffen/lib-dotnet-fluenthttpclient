@@ -1,7 +1,7 @@
 namespace FluentHttpClient;
 
 /// <summary>
-/// Fluent extension methods for adding cookies to an <see cref="HttpRequestBuilder"/> instances.
+/// Fluent extension methods for adding cookies to an <see cref="HttpRequestBuilder"/> instance.
 /// </summary>
 public static class FluentCookieExtensions
 {
@@ -10,9 +10,9 @@ public static class FluentCookieExtensions
     /// </summary>
     /// <remarks>
     /// <para>
-    /// By default, cookie values are URL-encoded using <see cref="Uri.EscapeDataString(System.String)"/> to ensure
-    /// special characters (such as <c>;</c>, <c>=</c>, <c>,</c>, and whitespace) do not break the
-    /// Cookie header format. This is recommended for most use cases.
+    /// Special characters (such as <c>;</c>, <c>=</c>, <c>,</c>, and whitespace) break the Cookie header
+    /// format, so by default cookie values are URL-encoded using
+    /// <see cref="Uri.EscapeDataString(System.String)"/>. This is recommended for most use cases.
     /// </para>
     /// <para>
     /// Set <paramref name="encode"/> to <c>false</c> only if the value is already properly encoded
@@ -50,9 +50,9 @@ public static class FluentCookieExtensions
     /// </summary>
     /// <remarks>
     /// <para>
-    /// By default, cookie values are URL-encoded using <see cref="Uri.EscapeDataString(System.String)"/> to ensure
-    /// special characters (such as <c>;</c>, <c>=</c>, <c>,</c>, and whitespace) do not break the
-    /// Cookie header format. This is recommended for most use cases.
+    /// Special characters (such as <c>;</c>, <c>=</c>, <c>,</c>, and whitespace) break the Cookie header
+    /// format, so by default cookie values are URL-encoded using
+    /// <see cref="Uri.EscapeDataString(System.String)"/>. This is recommended for most use cases.
     /// </para>
     /// <para>
     /// Set <paramref name="encode"/> to <c>false</c> only if the value is already properly encoded

@@ -4,7 +4,7 @@ using System.Text;
 namespace FluentHttpClient;
 
 /// <summary>
-/// Fluent extension methods for configuring authentication headers on an TBuilder instance.
+/// Fluent extension methods for configuring authentication headers on a TBuilder instance.
 /// </summary>
 public static class FluentAuthenticationExtensions
 {
