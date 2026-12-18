@@ -32,13 +32,24 @@ public class FluentJsonDeserializationTests
         }
 
         [Fact]
-        public async Task ReadJsonAsync_ThrowsJsonException_WhenContentIsEmpty()
+        public async Task ReadJsonAsync_ReturnsDefault_WhenContentIsEmpty()
         {
             var response = CreateResponse(string.Empty);
             var token = CancellationToken.None;
 
-            await Should.ThrowAsync<JsonException>(
-                async () => await response.ReadJsonAsync<SampleModel>(token));
+            var result = await response.ReadJsonAsync<SampleModel>(token);
+
+            result.ShouldBeNull();
+        }
+
+        [Fact]
+        public async Task ReadJsonAsync_ReturnsDefault_WhenContentIsEmptyOnTaskOfResponse()
+        {
+            var responseTask = Task.FromResult(CreateResponse(string.Empty));
+
+            var result = await responseTask.ReadJsonAsync<SampleModel>();
+
+            result.ShouldBeNull();
         }
 
         [Fact]

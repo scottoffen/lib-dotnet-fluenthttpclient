@@ -98,8 +98,11 @@ public static partial class FluentJsonTypedDeserialization
             .ConfigureAwait(false);
 #endif
 
-        return cancellationToken.IsCancellationRequested
-            ? throw new OperationCanceledException(cancellationToken)
+        if (cancellationToken.IsCancellationRequested)
+            throw new OperationCanceledException(cancellationToken);
+
+        return string.IsNullOrEmpty(json)
+            ? default
             : JsonSerializer.Deserialize<T>(json, options);
     }
 
