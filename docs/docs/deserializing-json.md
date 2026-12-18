@@ -33,6 +33,7 @@ var model = await response.ReadJsonAsync<MyModel>();
 - `ReadJsonAsync<T>(CancellationToken)`
 - `ReadJsonAsync<T>(JsonSerializerOptions?, CancellationToken)`
 
+If the response content is `null` or empty, these methods return `default(T?)` instead of throwing. For reference types and nullable value types, that is `null`.
 
 ## JsonDocument Parsing
 

@@ -87,7 +87,7 @@ var model = await response.ReadJsonAsync<SampleModel>(
 
 :::tip
 
-If the response content is `null`, empty, or whitespace, these overloads return `default(T)` (typically `null` for reference types), matching the behavior of the reflection-based overloads.
+If the response content is `null` or empty, these overloads return `default(T)` (typically `null` for reference types), matching the behavior of the reflection-based overloads.
 
 :::
 
@@ -97,7 +97,7 @@ All methods:
 
 * Use `JsonTypeInfo<T>` or `JsonSerializerContext`.
 * Do **not** require dynamic code generation.
-* Return `default(T)` when the HTTP content is `null`, empty, or whitespace.
+* Return `default(T)` when the HTTP content is `null` or empty.
 * When using `JsonSerializerContext` overloads, the context must include metadata for the generic type `T`. If it does not, an `InvalidOperationException` is thrown.
 * The AOT-safe overloads do not use JsonSerializerOptions and cannot honor custom converters unless they are part of the source-generated context.
 
