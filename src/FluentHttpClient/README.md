@@ -77,7 +77,7 @@ The FluentHttpClient version expresses the same logic in fewer lines, and keeps 
 
 ## Target Frameworks
 
-FluentHttpClient multitargets .NET Standard 2.0 and 2.1, and .NET 6, 7, 8, 9, and 10. Through .NET Standard 2.0 it also runs on .NET Framework 4.6.1 and later. The assemblies are strong-named. The `JsonTypeInfo<T>` JSON overloads, which make serialization trim and Native AOT safe, exist on .NET 7 and later; see [Trimming and Native AOT](https://scottoffen.github.io/fluenthttpclient/advanced/native-aot). `HttpRequestOptions` and HTTP version policy members require .NET 5 or later.
+FluentHttpClient multitargets .NET Standard 2.0 and 2.1, and .NET 6, 7, 8, 9, and 10. Through .NET Standard 2.0 it also runs on .NET Framework 4.6.1 and later. The assemblies are strong-named. The `JsonTypeInfo<T>` JSON overloads, which make serialization trim and Native AOT safe, exist on .NET 7 and later; see [Trimming and Native AOT](https://scottoffen.github.io/lib-dotnet-fluenthttpclient/advanced/native-aot). `HttpRequestOptions` and HTTP version policy members require .NET 5 or later.
 
 ### .NET Standard Consumers
 
@@ -85,4 +85,4 @@ FluentHttpClient multitargets .NET Standard 2.0 and 2.1, and .NET 6, 7, 8, 9, an
 
 ## Documentation
 
-Full documentation, including how to create custom builders, is at https://scottoffen.github.io/fluenthttpclient.
+Full documentation, including how to create custom builders, is at https://scottoffen.github.io/lib-dotnet-fluenthttpclient.

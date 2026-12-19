@@ -1,8 +1,8 @@
 # FluentHttpClient
 
-[![docs](https://img.shields.io/badge/docs-github.io-blue)](https://scottoffen.github.io/fluenthttpclient)
-[![NuGet](https://img.shields.io/nuget/v/fluenthttpclient)](https://www.nuget.org/packages/FluentHttpClient/)
-[![MIT](https://img.shields.io/github/license/scottoffen/fluenthttpclient?color=blue)](./LICENSE)
+[![docs](https://img.shields.io/badge/docs-github.io-blue)](https://scottoffen.github.io/lib-dotnet-fluenthttpclient)
+[![NuGet](https://img.shields.io/nuget/v/fluenthttpclient)](https://www.nuget.org/packages/fluenthttpclient/)
+[![MIT](https://img.shields.io/github/license/scottoffen/lib-dotnet-fluenthttpclient?color=blue)](./LICENSE)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-blue.svg)](.github/code_of_conduct.md)
 [![FluentHttpClient](https://img.shields.io/badge/FluentHttpClient-strong%20named-ff8038.svg)](https://learn.microsoft.com/dotnet/standard/assembly/strong-named)
 [![Multi-targeted](https://img.shields.io/badge/TFMs-multi--targeted-652f94)](#target-frameworks)
@@ -85,7 +85,7 @@ The FluentHttpClient version expresses the same logic in fewer lines, and keeps 
 
 ## Target Frameworks
 
-FluentHttpClient multitargets .NET Standard 2.0 and 2.1, and .NET 6, 7, 8, 9, and 10. Through .NET Standard 2.0 it also runs on .NET Framework 4.6.1 and later. The assemblies are strong-named. The `JsonTypeInfo<T>` JSON overloads, which make serialization trim and Native AOT safe, exist on .NET 7 and later; see [Trimming and Native AOT](https://scottoffen.github.io/fluenthttpclient/advanced/native-aot). `HttpRequestOptions` and HTTP version policy members require .NET 5 or later.
+FluentHttpClient multitargets .NET Standard 2.0 and 2.1, and .NET 6, 7, 8, 9, and 10. Through .NET Standard 2.0 it also runs on .NET Framework 4.6.1 and later. The assemblies are strong-named. The `JsonTypeInfo<T>` JSON overloads, which make serialization trim and Native AOT safe, exist on .NET 7 and later; see [Trimming and Native AOT](https://scottoffen.github.io/lib-dotnet-fluenthttpclient/advanced/native-aot). `HttpRequestOptions` and HTTP version policy members require .NET 5 or later.
 
 ### .NET Standard Consumers
 
@@ -93,11 +93,11 @@ FluentHttpClient multitargets .NET Standard 2.0 and 2.1, and .NET 6, 7, 8, 9, an
 
 ## Documentation
 
-Full documentation, including how to create custom builders, is at https://scottoffen.github.io/fluenthttpclient.
+Full documentation, including how to create custom builders, is at https://scottoffen.github.io/lib-dotnet-fluenthttpclient.
 
 ## Community and Support
 
-- Engage in our [community discussions](https://github.com/scottoffen/fluenthttpclient/discussions) for Q&A, ideas, and show and tell!
+- Engage in our [community discussions](https://github.com/scottoffen/lib-dotnet-fluenthttpclient/discussions) for Q&A, ideas, and show and tell!
 
 - **Issues created to ask "how to" questions will be closed.**
 
@@ -107,7 +107,7 @@ We welcome contributions from the community! In order to ensure the best experie
 
 ## Versioning
 
-We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/scottoffen/fluenthttpclient/releases).
+We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/scottoffen/lib-dotnet-fluenthttpclient/releases).
 
 ## Test Coverage
 
@@ -126,4 +126,4 @@ FluentHttpClient is licensed under the [MIT](./LICENSE) license.
 
 ## Using FluentHttpClient? We'd Love To Hear About It!
 
-Few things are as satisfying as hearing that an open source project is being used and appreciated by others. Jump over to the discussion boards and [share the love](https://github.com/scottoffen/fluenthttpclient/discussions)!
+Few things are as satisfying as hearing that an open source project is being used and appreciated by others. Jump over to the discussion boards and [share the love](https://github.com/scottoffen/lib-dotnet-fluenthttpclient/discussions)!

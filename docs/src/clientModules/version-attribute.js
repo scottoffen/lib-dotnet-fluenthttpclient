@@ -5,7 +5,7 @@ import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 
 function setDocVersionAttribute(pathname) {
 
-  const path = pathname.replace('/fluenthttpclient', '');
+  const path = pathname.replace('/lib-dotnet-fluenthttpclient', '');
 
   let version = 'current';
 

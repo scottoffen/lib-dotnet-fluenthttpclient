@@ -8,8 +8,8 @@ Many issues created on open source projects turn out to be usage questions or ge
 
 For usage questions and discussions, please use these channels first:
 
-* [Official documentation](https://scottoffen.github.io/fluenthttpclient)
-* [GitHub community discussions](https://github.com/scottoffen/fluenthttpclient/discussions)
+* [Official documentation](https://scottoffen.github.io/lib-dotnet-fluenthttpclient)
+* [GitHub community discussions](https://github.com/scottoffen/lib-dotnet-fluenthttpclient/discussions)
 * [StackOverflow (tagged #fluenthttpclient)](https://stackoverflow.com/questions/tagged/fluenthttpclient?sort=newest)
 
 To avoid confusion: **issues created solely to ask usage questions will be closed.**
@@ -26,7 +26,7 @@ Whether reporting a bug, posting on StackOverflow, or joining discussions, alway
 
 ## Feature Requests
 
-Got an idea? Start by opening a [discussion](https://github.com/scottoffen/fluenthttpclient/discussions) to gather feedback.
+Got an idea? Start by opening a [discussion](https://github.com/scottoffen/lib-dotnet-fluenthttpclient/discussions) to gather feedback.
 **Do not open a GitHub issue until there's positive consensus.**
 
 When proposing features, we want to ensure we are **focused on solving problems, not attacking symptoms**, while staying true to FluentHttpClient's guiding principles: **fast, unopinionated, minimalist**. In a word: **simple.**
