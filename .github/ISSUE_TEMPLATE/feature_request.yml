@@ -16,7 +16,7 @@ body:
       options:
         - label: I have searched existing Issues and Discussions.
           required: true
-        - label: I have read the [contribution guidelines](https://github.com/scottoffen/fluenthttpclient/blob/main/.github/contributing.md).
+        - label: I have read the [contribution guidelines](https://github.com/scottoffen/lib-dotnet-fluenthttpclient/blob/main/.github/contributing.md).
           required: true
 
   - type: input
@@ -24,7 +24,7 @@ body:
     attributes:
       label: Link to accepted Discussion
       description: Paste the URL to the Discussion where consensus was reached.
-      placeholder: https://github.com/scottoffen/fluenthttpclient/discussions/123
+      placeholder: https://github.com/scottoffen/lib-dotnet-fluenthttpclient/discussions/123
     validations:
       required: true
 

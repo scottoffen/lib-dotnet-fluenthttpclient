@@ -15,9 +15,9 @@
     <PackageTags>fluent httpclient rest http api web client</PackageTags>
     <Authors>Scott Offen</Authors>
     <Copyright>© 2021 - $([System.DateTime]::UtcNow.Year) Scott Offen</Copyright>
-    <RepositoryUrl>https://github.com/scottoffen/fluenthttpclient</RepositoryUrl>
+    <RepositoryUrl>https://github.com/scottoffen/lib-dotnet-fluenthttpclient</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://scottoffen.github.io/fluenthttpclient/</PackageProjectUrl>
+    <PackageProjectUrl>https://scottoffen.github.io/lib-dotnet-fluenthttpclient/</PackageProjectUrl>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <Deterministic>true</Deterministic>
