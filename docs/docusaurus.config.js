@@ -138,11 +138,11 @@ const config = {
             items: [
               {
                 label: 'Contributing Guide',
-                href: 'https://github.com/scottoffen/fluenthttpclient/blob/main/CONTRIBUTING.md',
+                href: 'https://github.com/scottoffen/fluenthttpclient/blob/main/.github/contributing.md',
               },
               {
                 label: 'Code of Conduct',
-                href: 'https://github.com/scottoffen/fluenthttpclient/blob/main/CODE_OF_CONDUCT.md',
+                href: 'https://github.com/scottoffen/fluenthttpclient/blob/main/.github/code_of_conduct.md',
               },
               {
                 label: 'GitHub',
