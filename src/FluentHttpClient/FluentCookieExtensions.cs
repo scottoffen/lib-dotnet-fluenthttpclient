@@ -25,7 +25,7 @@ public static class FluentCookieExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="name">The name of the cookie.</param>
     /// <param name="value">The value of the cookie.</param>
-    /// <param name="encode">If <c>true</c> (default), the value will be URL-encoded per RFC 6265. 
+    /// <param name="encode">If <c>true</c> (default), the value will be URL-encoded using <see cref="Uri.EscapeDataString(System.String)"/>. 
     /// Set to <c>false</c> to use the value as-is.</param>
     /// <returns>The <see cref="HttpRequestBuilder"/> for method chaining.</returns>
     public static TBuilder WithCookie<TBuilder>(
@@ -64,7 +64,7 @@ public static class FluentCookieExtensions
     /// </remarks>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cookies">The collection of cookies as key-value pairs to add to the request.</param>
-    /// <param name="encode">If <c>true</c> (default), the value will be URL-encoded per RFC 6265. 
+    /// <param name="encode">If <c>true</c> (default), the value will be URL-encoded using <see cref="Uri.EscapeDataString(System.String)"/>. 
     /// Set to <c>false</c> to use the value as-is.</param>
     /// <returns>The <see cref="HttpRequestBuilder"/> for method chaining.</returns>
     public static TBuilder WithCookies<TBuilder>(

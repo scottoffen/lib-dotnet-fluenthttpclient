@@ -41,10 +41,10 @@ public static class HttpClientExtensions
     /// <see cref="Uri"/> combination behavior.
     /// </remarks>
 #if NET7_0_OR_GREATER
-    [RequiresDynamicCode("Constructs TBuilder with Activator.CreateInstance, which can require runtime code generation. For Native AOT, use the UsingRoute overload that takes a factory delegate.")]    
+    [RequiresDynamicCode("Constructs TBuilder through reflection, which can require runtime code generation. For Native AOT, write an extension method that calls the TBuilder constructor directly.")]    
 #endif
 #if NET6_0_OR_GREATER
-    [RequiresUnreferencedCode("Constructs TBuilder with Activator.CreateInstance, which is not trimming-safe. For trimmed or AOT apps, use the UsingRoute overload that takes a factory delegate.")]
+    [RequiresUnreferencedCode("Constructs TBuilder through reflection, which is not trimming-safe. For trimmed or AOT apps, write an extension method that calls the TBuilder constructor directly.")]
 #endif
     public static TBuilder UsingBase<TBuilder>(this HttpClient client)
         where TBuilder : HttpRequestBuilder
@@ -95,10 +95,10 @@ public static class HttpClientExtensions
     /// path, giving you <c>https://example.com/1</c> instead, dropping <c>api</c> and <c>posts</c> both.
     /// </remarks>
 #if NET7_0_OR_GREATER
-    [RequiresDynamicCode("Constructs TBuilder with Activator.CreateInstance, which can require runtime code generation. For Native AOT, use the UsingRoute overload that takes a factory delegate.")]    
+    [RequiresDynamicCode("Constructs TBuilder through reflection, which can require runtime code generation. For Native AOT, write an extension method that calls the TBuilder constructor directly.")]    
 #endif
 #if NET6_0_OR_GREATER
-    [RequiresUnreferencedCode("Constructs TBuilder with Activator.CreateInstance, which is not trimming-safe. For trimmed or AOT apps, use the UsingRoute overload that takes a factory delegate.")]
+    [RequiresUnreferencedCode("Constructs TBuilder through reflection, which is not trimming-safe. For trimmed or AOT apps, write an extension method that calls the TBuilder constructor directly.")]
 #endif
     public static TBuilder UsingRoute<TBuilder>(this HttpClient client, string route)
         where TBuilder : HttpRequestBuilder
@@ -148,10 +148,10 @@ public static class HttpClientExtensions
     /// path, giving you <c>https://example.com/1</c> instead, dropping <c>api</c> and <c>posts</c> both.
     /// </remarks>
 #if NET7_0_OR_GREATER
-    [RequiresDynamicCode("Constructs TBuilder with Activator.CreateInstance, which can require runtime code generation. For Native AOT, use the UsingRoute overload that takes a factory delegate.")]    
+    [RequiresDynamicCode("Constructs TBuilder through reflection, which can require runtime code generation. For Native AOT, write an extension method that calls the TBuilder constructor directly.")]    
 #endif
 #if NET6_0_OR_GREATER
-    [RequiresUnreferencedCode("Constructs TBuilder with Activator.CreateInstance, which is not trimming-safe. For trimmed or AOT apps, use the UsingRoute overload that takes a factory delegate.")]
+    [RequiresUnreferencedCode("Constructs TBuilder through reflection, which is not trimming-safe. For trimmed or AOT apps, write an extension method that calls the TBuilder constructor directly.")]
 #endif
     public static TBuilder UsingRoute<TBuilder>(this HttpClient client, Uri uri)
         where TBuilder : HttpRequestBuilder

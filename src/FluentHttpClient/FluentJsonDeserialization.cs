@@ -22,7 +22,7 @@ public static class FluentJsonDeserialization
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(this HttpResponseMessage response)
@@ -38,7 +38,7 @@ public static class FluentJsonDeserialization
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
@@ -56,7 +56,7 @@ public static class FluentJsonDeserialization
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
@@ -75,7 +75,7 @@ public static class FluentJsonDeserialization
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static async Task<JsonDocument?> ReadJsonDocumentAsync(
@@ -107,7 +107,7 @@ public static class FluentJsonDeserialization
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(this Task<HttpResponseMessage> responseTask)
@@ -123,7 +123,7 @@ public static class FluentJsonDeserialization
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
@@ -141,7 +141,7 @@ public static class FluentJsonDeserialization
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
@@ -160,7 +160,7 @@ public static class FluentJsonDeserialization
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
     /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
     /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static async Task<JsonDocument?> ReadJsonDocumentAsync(
