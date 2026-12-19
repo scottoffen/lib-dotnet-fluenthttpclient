@@ -19,7 +19,7 @@ public static class FluentXmlTypedDeserialization
     /// </summary>
     /// <typeparam name="T">The type to deserialize the XML content into.</typeparam>
     /// <param name="response">The HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this HttpResponseMessage response)
         where T : class
@@ -34,7 +34,7 @@ public static class FluentXmlTypedDeserialization
     /// <typeparam name="T">The type to deserialize the XML content into.</typeparam>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="settings">The XML reader settings to use during deserialization.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this HttpResponseMessage response,
         XmlReaderSettings settings)
@@ -51,7 +51,7 @@ public static class FluentXmlTypedDeserialization
     /// <typeparam name="T">The type to deserialize the XML content into.</typeparam>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this HttpResponseMessage response,
         CancellationToken token)
@@ -68,7 +68,7 @@ public static class FluentXmlTypedDeserialization
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="settings">The XML reader settings to use during deserialization.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this HttpResponseMessage response,
         XmlReaderSettings settings,
@@ -84,7 +84,7 @@ public static class FluentXmlTypedDeserialization
     /// </summary>
     /// <typeparam name="T">The type to deserialize the XML content into.</typeparam>
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this Task<HttpResponseMessage> responseMessage)
         where T : class
@@ -100,7 +100,7 @@ public static class FluentXmlTypedDeserialization
     /// <typeparam name="T">The type to deserialize the XML content into.</typeparam>
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="settings">The XML reader settings to use during deserialization.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this Task<HttpResponseMessage> responseMessage,
         XmlReaderSettings settings)
@@ -118,7 +118,7 @@ public static class FluentXmlTypedDeserialization
     /// <typeparam name="T">The type to deserialize the XML content into.</typeparam>
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this Task<HttpResponseMessage> responseMessage,
         CancellationToken token)
@@ -136,7 +136,7 @@ public static class FluentXmlTypedDeserialization
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="settings">The XML reader settings to use during deserialization.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object, or null if the content is empty.</returns>
+    /// <returns>The deserialized object, or null if the content is empty.</returns>
     public static Task<T?> ReadXmlAsync<T>(
         this Task<HttpResponseMessage> responseMessage,
         XmlReaderSettings settings,

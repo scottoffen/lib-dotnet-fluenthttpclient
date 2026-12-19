@@ -11,7 +11,7 @@ public static class FluentXmlDeserialization
     /// Reads the response content as XML and parses it into an <see cref="XElement"/>.
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this HttpResponseMessage response)
     {
@@ -24,7 +24,7 @@ public static class FluentXmlDeserialization
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="options">Options that control how the XML is loaded.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this HttpResponseMessage response,
         LoadOptions options)
@@ -38,7 +38,7 @@ public static class FluentXmlDeserialization
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this HttpResponseMessage response,
         CancellationToken token)
@@ -53,7 +53,7 @@ public static class FluentXmlDeserialization
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="options">Options that control how the XML is loaded.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this HttpResponseMessage response,
         LoadOptions options,
@@ -66,7 +66,7 @@ public static class FluentXmlDeserialization
     /// Awaits the response task, then reads and parses the XML content into an <see cref="XElement"/>.
     /// </summary>
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this Task<HttpResponseMessage> responseMessage)
     {
@@ -80,7 +80,7 @@ public static class FluentXmlDeserialization
     /// </summary>
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="options">Options that control how the XML is loaded.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this Task<HttpResponseMessage> responseMessage,
         LoadOptions options)
@@ -95,7 +95,7 @@ public static class FluentXmlDeserialization
     /// </summary>
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this Task<HttpResponseMessage> responseMessage,
         CancellationToken token)
@@ -111,7 +111,7 @@ public static class FluentXmlDeserialization
     /// <param name="responseMessage">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="options">Options that control how the XML is loaded.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed XElement, or null if the content is empty.</returns>
+    /// <returns>The parsed XElement, or null if the content is empty.</returns>
     public static Task<XElement?> ReadXmlElementAsync(
         this Task<HttpResponseMessage> responseMessage,
         LoadOptions options,

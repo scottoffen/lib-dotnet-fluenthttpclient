@@ -12,7 +12,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP DELETE request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> DeleteAsync(this HttpRequestBuilder builder)
     {
         return builder.SendAsync(HttpMethod.Delete);
@@ -23,7 +23,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> DeleteAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -36,7 +36,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> DeleteAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -50,7 +50,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> DeleteAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,
@@ -65,7 +65,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP GET request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> GetAsync(this HttpRequestBuilder builder)
     {
         return builder.SendAsync(HttpMethod.Get);
@@ -76,7 +76,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> GetAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -89,7 +89,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> GetAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -103,7 +103,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> GetAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,
@@ -118,7 +118,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP HEAD request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> HeadAsync(this HttpRequestBuilder builder)
     {
         return builder.SendAsync(HttpMethod.Head);
@@ -129,7 +129,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> HeadAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -142,7 +142,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> HeadAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -156,7 +156,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> HeadAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,
@@ -171,7 +171,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP OPTIONS request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> OptionsAsync(this HttpRequestBuilder builder)
     {
         return builder.SendAsync(HttpMethod.Options);
@@ -182,7 +182,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> OptionsAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -195,7 +195,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> OptionsAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -209,7 +209,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> OptionsAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,
@@ -224,7 +224,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP PATCH request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PatchAsync(this HttpRequestBuilder builder)
     {
 #if NETSTANDARD2_0
@@ -239,7 +239,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PatchAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -256,7 +256,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PatchAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -274,7 +274,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PatchAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,
@@ -293,7 +293,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP POST request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PostAsync(this HttpRequestBuilder builder)
     {
         return builder.SendAsync(HttpMethod.Post);
@@ -304,7 +304,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PostAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -317,7 +317,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PostAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -331,7 +331,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PostAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,
@@ -346,7 +346,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP PUT request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PutAsync(this HttpRequestBuilder builder)
     {
         return builder.SendAsync(HttpMethod.Put);
@@ -357,7 +357,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PutAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -370,7 +370,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PutAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -384,7 +384,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> PutAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,
@@ -399,7 +399,7 @@ public static class FluentSendExtensions
     /// Sends an HTTP QUERY request using the configured <see cref="HttpRequestBuilder"/>.
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> QueryAsync(this HttpRequestBuilder builder)
     {
 #if NET10_0_OR_GREATER
@@ -414,7 +414,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> QueryAsync(
         this HttpRequestBuilder builder,
         CancellationToken cancellationToken)
@@ -431,7 +431,7 @@ public static class FluentSendExtensions
     /// </summary>
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> QueryAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption)
@@ -449,7 +449,7 @@ public static class FluentSendExtensions
     /// <param name="builder">The <see cref="HttpRequestBuilder"/> instance.</param>
     /// <param name="completionOption">Indicates when the operation should complete.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the HTTP response message.</returns>
+    /// <returns>The HTTP response message.</returns>
     public static Task<HttpResponseMessage> QueryAsync(
         this HttpRequestBuilder builder,
         HttpCompletionOption completionOption,

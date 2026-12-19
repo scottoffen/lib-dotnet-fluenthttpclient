@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FluentHttpClient.Tests/FluentHttpClient.Tests.csproj" />
+  <Project Path="FluentHttpClient/FluentHttpClient.csproj" />
+</Solution>

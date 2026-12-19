@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 namespace FluentHttpClient;
 
 /// <summary>
-/// Fluent extension methods for deserializing JSON from an <see cref="HttpRequestMessage"/> instance.
+/// Fluent extension methods for deserializing JSON from an <see cref="HttpResponseMessage"/> instance.
 /// </summary>
 public static class FluentJsonDeserialization
 {
@@ -20,10 +20,10 @@ public static class FluentJsonDeserialization
     /// Reads the JSON content of the response and parses it into a <see cref="JsonDocument"/>.
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(this HttpResponseMessage response)
     {
@@ -36,10 +36,10 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
         this HttpResponseMessage response,
@@ -54,10 +54,10 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
         this HttpResponseMessage response,
@@ -73,10 +73,10 @@ public static class FluentJsonDeserialization
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static async Task<JsonDocument?> ReadJsonDocumentAsync(
         this HttpResponseMessage response,
@@ -98,17 +98,19 @@ public static class FluentJsonDeserialization
             .ConfigureAwait(false);
 #endif
 
-        return JsonDocument.Parse(json, documentOptions);
+        return string.IsNullOrEmpty(json)
+            ? null
+            : JsonDocument.Parse(json, documentOptions);
     }
 
     /// <summary>
     /// Awaits the HTTP response task, then reads the JSON content and parses it into a <see cref="JsonDocument"/>.
     /// </summary>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(this Task<HttpResponseMessage> responseTask)
     {
@@ -121,10 +123,10 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
         this Task<HttpResponseMessage> responseTask,
@@ -139,10 +141,10 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static Task<JsonDocument?> ReadJsonDocumentAsync(
         this Task<HttpResponseMessage> responseTask,
@@ -158,10 +160,10 @@ public static class FluentJsonDeserialization
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonDocument, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonDocument, or null if the content is empty.</returns>
     /// <remarks>
-    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to avoid memory leaks.
-    /// Use <c>using</c> statements or ensure proper disposal in asynchronous scenarios.
+    /// <see cref="JsonDocument"/> implements <see cref="IDisposable"/> and must be disposed to return its pooled memory.
+    /// Dispose the result with a <c>using</c> statement.
     /// </remarks>
     public static async Task<JsonDocument?> ReadJsonDocumentAsync(
         this Task<HttpResponseMessage> responseTask,
@@ -180,7 +182,7 @@ public static class FluentJsonDeserialization
     /// Reads the JSON content of the response and parses it into a <see cref="JsonObject"/>.
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(this HttpResponseMessage response)
     {
         return response.ReadJsonObjectAsync(
@@ -195,7 +197,7 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this HttpResponseMessage response,
         CancellationToken cancellationToken)
@@ -212,7 +214,7 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this HttpResponseMessage response,
         JsonNodeOptions nodeOptions)
@@ -230,7 +232,7 @@ public static class FluentJsonDeserialization
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this HttpResponseMessage response,
         JsonNodeOptions nodeOptions,
@@ -248,7 +250,7 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this HttpResponseMessage response,
         JsonDocumentOptions documentOptions)
@@ -266,7 +268,7 @@ public static class FluentJsonDeserialization
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this HttpResponseMessage response,
         JsonDocumentOptions documentOptions,
@@ -285,7 +287,7 @@ public static class FluentJsonDeserialization
     /// <param name="response">The HTTP response whose content will be read.</param>
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this HttpResponseMessage response,
         JsonNodeOptions nodeOptions,
@@ -306,7 +308,7 @@ public static class FluentJsonDeserialization
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static async Task<JsonObject?> ReadJsonObjectAsync(
         this HttpResponseMessage response,
         JsonNodeOptions nodeOptions,
@@ -318,25 +320,23 @@ public static class FluentJsonDeserialization
             return null;
         }
 
-        var stream = await response.Content
-            .ReadAsStreamAsync(cancellationToken)
+        var json = await response.Content
+            .ReadAsStringAsync(cancellationToken)
             .ConfigureAwait(false);
 
-#if NET8_0_OR_GREATER
-        var node = await JsonNode
-            .ParseAsync(stream, nodeOptions, documentOptions, cancellationToken)
-            .ConfigureAwait(false);
-#else
-        var node = JsonNode.Parse(stream, nodeOptions, documentOptions);
-#endif
-        return node as JsonObject;
+        if (string.IsNullOrEmpty(json))
+        {
+            return null;
+        }
+
+        return JsonNode.Parse(json, nodeOptions, documentOptions) as JsonObject;
     }
 
     /// <summary>
     /// Awaits the HTTP response task, then reads the JSON content and parses it into a <see cref="JsonObject"/>.
     /// </summary>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(this Task<HttpResponseMessage> responseTask)
     {
         return responseTask.ReadJsonObjectAsync(
@@ -351,7 +351,7 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this Task<HttpResponseMessage> responseTask,
         CancellationToken cancellationToken)
@@ -368,7 +368,7 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this Task<HttpResponseMessage> responseTask,
         JsonNodeOptions nodeOptions)
@@ -386,7 +386,7 @@ public static class FluentJsonDeserialization
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this Task<HttpResponseMessage> responseTask,
         JsonNodeOptions nodeOptions,
@@ -404,7 +404,7 @@ public static class FluentJsonDeserialization
     /// </summary>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this Task<HttpResponseMessage> responseTask,
         JsonDocumentOptions documentOptions)
@@ -422,7 +422,7 @@ public static class FluentJsonDeserialization
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this Task<HttpResponseMessage> responseTask,
         JsonDocumentOptions documentOptions,
@@ -441,7 +441,7 @@ public static class FluentJsonDeserialization
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static Task<JsonObject?> ReadJsonObjectAsync(
         this Task<HttpResponseMessage> responseTask,
         JsonNodeOptions nodeOptions,
@@ -462,7 +462,7 @@ public static class FluentJsonDeserialization
     /// <param name="nodeOptions">Options that control the behavior of the JsonNode.</param>
     /// <param name="documentOptions">Options that control the parsing behavior.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the parsed JsonObject, or null if the content is empty.</returns>
+    /// <returns>The parsed JsonObject, or null if the content is empty.</returns>
     public static async Task<JsonObject?> ReadJsonObjectAsync(
         this Task<HttpResponseMessage> responseTask,
         JsonNodeOptions nodeOptions,

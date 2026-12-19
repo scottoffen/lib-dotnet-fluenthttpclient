@@ -2,7 +2,7 @@
 namespace FluentHttpClient;
 
 /// <summary>
-/// Fluent extension methods for configuring the <see cref="HttpRequestOptions"/>  on an TBuilder instances.
+/// Fluent extension methods for configuring the <see cref="HttpRequestOptions"/> on a TBuilder instance.
 /// </summary>
 public static class FluentOptionsExtensions
 {

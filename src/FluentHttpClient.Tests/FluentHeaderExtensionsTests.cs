@@ -117,6 +117,31 @@ public class FluentHeaderExtensionsTests
         }
 
         [Fact]
+        public void WithHeader_ThrowsArgumentNullException_WhenKeyIsNullAndValuesIsEmpty()
+        {
+            var builder = CreateBuilder();
+
+            var ex = Should.Throw<ArgumentNullException>(() =>
+                builder.WithHeader(null!, Array.Empty<string>()));
+
+            ex.ParamName.ShouldBe("key");
+        }
+
+        [Theory]
+        [InlineData("Host")]
+        [InlineData("Content-Length")]
+        [InlineData("Transfer-Encoding")]
+        public void WithHeader_ThrowsArgumentException_WhenKeyIsReservedAndValuesIsEmpty(string key)
+        {
+            var builder = CreateBuilder();
+
+            var ex = Should.Throw<ArgumentException>(() =>
+                builder.WithHeader(key, Array.Empty<string>()));
+
+            ex.ParamName.ShouldBe("key");
+        }
+
+        [Fact]
         public void WithHeader_ThrowsArgumentNullException_WhenValuesIsNull()
         {
             var builder = CreateBuilder();

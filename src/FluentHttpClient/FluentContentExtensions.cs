@@ -13,7 +13,7 @@ public static class FluentContentExtensions
     /// </summary>
     /// <remarks>
     /// <para>When enabled, the request content is fully serialized into memory
-    /// before the request is sent. This is useful for rare scenarios where
+    /// before the request is sent. Enable it when
     /// the underlying <see cref="HttpClient"/> handler requires the content
     /// length to be known in advance, or when streaming content may cause
     /// protocol or middleware issues.</para>

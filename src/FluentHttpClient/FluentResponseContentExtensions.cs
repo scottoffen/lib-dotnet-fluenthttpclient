@@ -17,8 +17,7 @@ public static class FluentResponseContentExtensions
     /// </remarks>
     /// <param name="responseMessage">The HTTP response whose content will be read.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a string, or <see cref="string.Empty"/> if there is no content.
+    /// The response content as a string, or <see cref="string.Empty"/> if there is no content.
     /// </returns>
     public static Task<string> ReadContentAsStringAsync(this HttpResponseMessage responseMessage) =>
         responseMessage.ReadContentAsStringAsync(CancellationToken.None);
@@ -40,15 +39,13 @@ public static class FluentResponseContentExtensions
     /// <param name="responseMessage">The HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a string, or <see cref="string.Empty"/> if there is no content.
+    /// The response content as a string, or <see cref="string.Empty"/> if there is no content.
     /// </returns>
     public static async Task<string> ReadContentAsStringAsync(
         this HttpResponseMessage responseMessage,
         CancellationToken cancellationToken)
     {
         // NOTE: HttpResponseMessage.Content is never null on modern TFMs, but can be on older platforms.
-        // These checks exist for cross-target safety and are not hit in current test runs.
         if (responseMessage.Content is null)
         {
             return string.Empty;
@@ -77,8 +74,7 @@ public static class FluentResponseContentExtensions
     /// </remarks>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a string, or <see cref="string.Empty"/> if there is no content.
+    /// The response content as a string, or <see cref="string.Empty"/> if there is no content.
     /// </returns>
     public static Task<string> ReadContentAsStringAsync(this Task<HttpResponseMessage> responseTask) =>
         responseTask.ReadContentAsStringAsync(CancellationToken.None);
@@ -100,8 +96,7 @@ public static class FluentResponseContentExtensions
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a string, or <see cref="string.Empty"/> if there is no content.
+    /// The response content as a string, or <see cref="string.Empty"/> if there is no content.
     /// </returns>
     public static async Task<string> ReadContentAsStringAsync(
         this Task<HttpResponseMessage> responseTask,
@@ -125,8 +120,7 @@ public static class FluentResponseContentExtensions
     /// </remarks>
     /// <param name="responseMessage">The HTTP response whose content will be read.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content stream, or <see cref="Stream.Null"/> if there is no content.
+    /// The response content stream, or <see cref="Stream.Null"/> if there is no content.
     /// </returns>
     public static Task<Stream> ReadContentAsStreamAsync(this HttpResponseMessage responseMessage) =>
         responseMessage.ReadContentAsStreamAsync(CancellationToken.None);
@@ -150,8 +144,7 @@ public static class FluentResponseContentExtensions
     /// <param name="responseMessage">The HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content stream, or <see cref="Stream.Null"/> if there is no content.
+    /// The response content stream, or <see cref="Stream.Null"/> if there is no content.
     /// </returns>
     public static async Task<Stream> ReadContentAsStreamAsync(
         this HttpResponseMessage responseMessage,
@@ -159,7 +152,6 @@ public static class FluentResponseContentExtensions
     {
 
         // NOTE: HttpResponseMessage.Content is never null on modern TFMs, but can be on older platforms.
-        // These checks exist for cross-target safety and are not hit in current test runs.
         if (responseMessage.Content is null)
         {
             return Stream.Null;
@@ -188,8 +180,7 @@ public static class FluentResponseContentExtensions
     /// </remarks>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content stream, or <see cref="Stream.Null"/> if there is no content.
+    /// The response content stream, or <see cref="Stream.Null"/> if there is no content.
     /// </returns>
     public static Task<Stream> ReadContentAsStreamAsync(this Task<HttpResponseMessage> responseTask) =>
         responseTask.ReadContentAsStreamAsync(CancellationToken.None);
@@ -211,8 +202,7 @@ public static class FluentResponseContentExtensions
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content stream, or <see cref="Stream.Null"/> if there is no content.
+    /// The response content stream, or <see cref="Stream.Null"/> if there is no content.
     /// </returns>
     public static async Task<Stream> ReadContentAsStreamAsync(
         this Task<HttpResponseMessage> responseTask,
@@ -236,8 +226,7 @@ public static class FluentResponseContentExtensions
     /// </remarks>
     /// <param name="responseMessage">The HTTP response whose content will be read.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a byte array, or an empty array if there is no content.
+    /// The response content as a byte array, or an empty array if there is no content.
     /// </returns>
     public static Task<byte[]> ReadContentAsByteArrayAsync(this HttpResponseMessage responseMessage) =>
         responseMessage.ReadContentAsByteArrayAsync(CancellationToken.None);
@@ -261,15 +250,13 @@ public static class FluentResponseContentExtensions
     /// <param name="responseMessage">The HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a byte array, or an empty array if there is no content.
+    /// The response content as a byte array, or an empty array if there is no content.
     /// </returns>
     public static async Task<byte[]> ReadContentAsByteArrayAsync(
         this HttpResponseMessage responseMessage,
         CancellationToken cancellationToken)
     {
         // NOTE: HttpResponseMessage.Content is never null on modern TFMs, but can be on older platforms.
-        // These checks exist for cross-target safety and are not hit in current test runs.
         if (responseMessage.Content is null)
         {
             return [];
@@ -298,8 +285,7 @@ public static class FluentResponseContentExtensions
     /// </remarks>
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a byte array, or an empty array if there is no content.
+    /// The response content as a byte array, or an empty array if there is no content.
     /// </returns>
     public static Task<byte[]> ReadContentAsByteArrayAsync(this Task<HttpResponseMessage> responseTask) =>
         responseTask.ReadContentAsByteArrayAsync(CancellationToken.None);
@@ -321,8 +307,7 @@ public static class FluentResponseContentExtensions
     /// <param name="responseTask">A task that produces the HTTP response whose content will be read.</param>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns>
-    /// A task that represents the asynchronous operation. The task result contains the
-    /// response content as a byte array, or an empty array if there is no content.
+    /// The response content as a byte array, or an empty array if there is no content.
     /// </returns>
     public static async Task<byte[]> ReadContentAsByteArrayAsync(
         this Task<HttpResponseMessage> responseTask,

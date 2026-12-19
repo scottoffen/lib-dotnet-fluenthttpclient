@@ -41,6 +41,19 @@ public class FluentJsonTypedDeserializationAotTests
         }
 
         [Fact]
+        public async Task ReadJsonAsync_ReturnsDefault_WhenResponseContentIsEmpty()
+        {
+            using var response = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(string.Empty, Encoding.UTF8, "application/json")
+            };
+
+            var result = await response.ReadJsonAsync(SampleModelJsonContext.Default.SampleModel);
+
+            result.ShouldBeNull();
+        }
+
+        [Fact]
         public async Task ReadJsonAsync_DeserializesResponseContent_WhenUsingJsonSerializerContext()
         {
             var expected = new SampleModel { Id = 7, Name = "Lex" };
