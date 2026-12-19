@@ -225,6 +225,26 @@ public class FluentJsonDeserializationTests
             document.RootElement.GetProperty("value").GetInt32().ShouldBe(9);
         }
 
+        [Fact]
+        public async Task ReadJsonDocumentAsync_ReturnsNull_WhenContentIsEmpty()
+        {
+            var response = CreateResponse(string.Empty);
+
+            var document = await response.ReadJsonDocumentAsync();
+
+            document.ShouldBeNull();
+        }
+
+        [Fact]
+        public async Task ReadJsonDocumentAsync_ReturnsNull_WhenContentIsEmptyOnTaskOfResponse()
+        {
+            var responseTask = Task.FromResult(CreateResponse(string.Empty));
+
+            var document = await responseTask.ReadJsonDocumentAsync();
+
+            document.ShouldBeNull();
+        }
+
         private static HttpResponseMessage CreateResponse(string? json)
         {
             var response = new HttpResponseMessage(HttpStatusCode.OK);
@@ -374,6 +394,26 @@ public class FluentJsonDeserializationTests
             jsonObject.ShouldNotBeNull();
             jsonObject!["name"]!.GetValue<string>().ShouldBe("task-obj");
             jsonObject["value"]!.GetValue<int>().ShouldBe(11);
+        }
+
+        [Fact]
+        public async Task ReadJsonObjectAsync_ReturnsNull_WhenContentIsEmpty()
+        {
+            var response = CreateResponse(string.Empty);
+
+            var jsonObject = await response.ReadJsonObjectAsync();
+
+            jsonObject.ShouldBeNull();
+        }
+
+        [Fact]
+        public async Task ReadJsonObjectAsync_ReturnsNull_WhenContentIsEmptyOnTaskOfResponse()
+        {
+            var responseTask = Task.FromResult(CreateResponse(string.Empty));
+
+            var jsonObject = await responseTask.ReadJsonObjectAsync();
+
+            jsonObject.ShouldBeNull();
         }
 
         private static HttpResponseMessage CreateResponse(string? json)

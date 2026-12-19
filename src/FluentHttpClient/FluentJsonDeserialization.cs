@@ -98,7 +98,9 @@ public static class FluentJsonDeserialization
             .ConfigureAwait(false);
 #endif
 
-        return JsonDocument.Parse(json, documentOptions);
+        return string.IsNullOrEmpty(json)
+            ? null
+            : JsonDocument.Parse(json, documentOptions);
     }
 
     /// <summary>
@@ -318,18 +320,16 @@ public static class FluentJsonDeserialization
             return null;
         }
 
-        var stream = await response.Content
-            .ReadAsStreamAsync(cancellationToken)
+        var json = await response.Content
+            .ReadAsStringAsync(cancellationToken)
             .ConfigureAwait(false);
 
-#if NET8_0_OR_GREATER
-        var node = await JsonNode
-            .ParseAsync(stream, nodeOptions, documentOptions, cancellationToken)
-            .ConfigureAwait(false);
-#else
-        var node = JsonNode.Parse(stream, nodeOptions, documentOptions);
-#endif
-        return node as JsonObject;
+        if (string.IsNullOrEmpty(json))
+        {
+            return null;
+        }
+
+        return JsonNode.Parse(json, nodeOptions, documentOptions) as JsonObject;
     }
 
     /// <summary>
