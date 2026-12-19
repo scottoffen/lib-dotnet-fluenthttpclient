@@ -23,12 +23,12 @@ const config = {
   url: 'https://scottoffen.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/fluenthttpclient/',
+  baseUrl: '/lib-dotnet-fluenthttpclient/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'scottoffen', // Usually your GitHub org/user name.
-  projectName: 'fluenthttpclient', // Usually your repo name.
+  projectName: 'lib-dotnet-fluenthttpclient', // Usually your repo name.
 
   onBrokenLinks: 'throw',
 
@@ -51,7 +51,7 @@ const config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/scottoffen/fluenthttpclient/tree/main/docs/',
+            'https://github.com/scottoffen/lib-dotnet-fluenthttpclient/tree/main/docs/',
 
           lastVersion: 'current', // "current" = whatever is in /docs
           versions: {
@@ -102,7 +102,7 @@ const config = {
             dropdownActiveClassDisabled: true,
           },
           {
-            href: 'https://github.com/scottoffen/fluenthttpclient',
+            href: 'https://github.com/scottoffen/lib-dotnet-fluenthttpclient',
             label: 'GitHub',
             position: 'right',
           },
@@ -125,7 +125,7 @@ const config = {
             items: [
               {
                 label: 'Discussions',
-                href: 'https://github.com/scottoffen/fluenthttpclient/discussions',
+                href: 'https://github.com/scottoffen/lib-dotnet-fluenthttpclient/discussions',
               },
               {
                 label: 'Stack Overflow',
@@ -138,15 +138,15 @@ const config = {
             items: [
               {
                 label: 'Contributing Guide',
-                href: 'https://github.com/scottoffen/fluenthttpclient/blob/main/.github/contributing.md',
+                href: 'https://github.com/scottoffen/lib-dotnet-fluenthttpclient/blob/main/.github/contributing.md',
               },
               {
                 label: 'Code of Conduct',
-                href: 'https://github.com/scottoffen/fluenthttpclient/blob/main/.github/code_of_conduct.md',
+                href: 'https://github.com/scottoffen/lib-dotnet-fluenthttpclient/blob/main/.github/code_of_conduct.md',
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/scottoffen/fluenthttpclient',
+                href: 'https://github.com/scottoffen/lib-dotnet-fluenthttpclient',
               },
             ],
           },
