@@ -1,9 +1,9 @@
 # Cleanup prereleases from GitHub Packages. Delegates to the shared
 # reusable workflow.
 #
-# Manual-only. Defaults to a dry run; the first run with any new mode or
-# day count should always be a dry run so I can verify the list of
-# versions about to be deleted before deletion actually happens.
+# Manual-only. Defaults to a dry run. Make the first run with any new mode
+# or day count a dry run, which lists the versions that would be deleted
+# before anything is deleted.
 name: Cleanup Prerelease Packages
 
 on:
@@ -22,7 +22,7 @@ on:
         required: false
         type: number
         default: 30
-      dry_run:
+      dry-run:
         description: 'If true, lists what would be deleted without actually deleting'
         required: false
         type: boolean
@@ -34,11 +34,11 @@ concurrency:
 
 jobs:
   cleanup:
-    uses: scottoffen/workflows/.github/workflows/dotnet-cleanup-packages.yml@v0
+    uses: scottoffen/workflows/.github/workflows/dotnet-cleanup-packages.yml@main
     with:
       mode: ${{ github.event.inputs.mode }}
       days: ${{ fromJSON(github.event.inputs.days) }}
-      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
+      dry-run: ${{ github.event.inputs.dry-run == 'true' }}
       package-names: |
         FluentHttpClient
     secrets: inherit
