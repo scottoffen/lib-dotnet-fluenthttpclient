@@ -115,13 +115,7 @@ public static class FluentHeaderExtensions
         Guard.AgainstNull(key, nameof(key));
         Guard.AgainstNull(value, nameof(value));
 
-        if (_reservedHeaders.Contains(key))
-        {
-            throw new ArgumentException(
-                $"Header '{key}' is managed by HttpClient/HttpContent and cannot be set using FluentHttpClient. " +
-                "Configure the request URI or content instead.",
-                nameof(key));
-        }
+        AgainstReservedHeader(key);
 
         if (builder.InternalHeaders.TryGetValue(key, out var existingValues))
         {
@@ -166,7 +160,9 @@ public static class FluentHeaderExtensions
     public static TBuilder WithHeader<TBuilder>(this TBuilder builder, string key, IEnumerable<string> values)
         where TBuilder : HttpRequestBuilder
     {
+        Guard.AgainstNull(key, nameof(key));
         Guard.AgainstNull(values, nameof(values));
+        AgainstReservedHeader(key);
 
         foreach (var value in values)
         {
@@ -249,5 +245,16 @@ public static class FluentHeaderExtensions
         }
 
         return builder;
+    }
+
+    private static void AgainstReservedHeader(string key)
+    {
+        if (_reservedHeaders.Contains(key))
+        {
+            throw new ArgumentException(
+                $"Header '{key}' is managed by HttpClient/HttpContent and cannot be set using FluentHttpClient. " +
+                "Configure the request URI or content instead.",
+                nameof(key));
+        }
     }
 }
